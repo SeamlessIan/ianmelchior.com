@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            background-color: #fdfdfd;
+        }
+
+        .site-nav {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .site-nav a {
+            color: #333;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 400;
+            transition: all 0.2s ease;
+            padding-bottom: 0.2rem;
+            border-bottom: 2px solid transparent;
+        }
+
+        .site-nav a:hover {
+            border-bottom: 2px solid #333;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 500;
+            margin-bottom: 2.5rem;
+            text-align: center;
+            color: #222;
+        }
+
+        .project {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+            padding: 2rem;
+            display: flex;
+            gap: 2rem;
+            align-items: flex-start;
+            transition: all 0.2s ease;
+        }
+
+        .project:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .project-image {
+            flex: 0 0 300px;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 6px;
+            display: block;
+        }
+
+        .project-body h2 {
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: #222;
+            margin-bottom: 0.25rem;
+        }
+
+        .project-meta {
+            font-size: 0.9rem;
+            color: #777;
+            margin-bottom: 1rem;
+        }
+
+        .project-body p {
+            margin-bottom: 1rem;
+        }
+
+        .project-body h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #222;
+            margin: 1.25rem 0 0.5rem;
+        }
+
+        .project-body ol {
+            padding-left: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-body li {
+            margin-bottom: 0.35rem;
+        }
+
+        .project-body code {
+            font-family: Consolas, Menlo, monospace;
+            font-size: 0.9em;
+            background: #f2f2f2;
+            padding: 0.05rem 0.3rem;
+            border-radius: 3px;
+        }
+
+        .project-body a {
+            color: inherit;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin: 1.25rem 0 0.5rem;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 0.55rem 1.1rem;
+            border-radius: 6px;
+            border: 1px solid #333;
+            color: #333;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+
+        .button.primary {
+            background: #222;
+            color: #fff;
+            border-color: #222;
+        }
+
+        .button:hover {
+            opacity: 0.8;
+        }
+
+        .note {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        @media (max-width: 700px) {
+            .project {
+                flex-direction: column;
+                padding: 1.5rem;
+            }
+
+            .project-image {
+                flex: none;
+                width: 100%;
+            }
+
+            .site-nav {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="site-nav">
+        <a href="/work">Work</a>
+        <a href="/projects">Projects</a>
+        <a href="/contact">Contact</a>
+    </nav>
+
+    <h1>Projects</h1>
+
+    <div class="project" id="wiktionary-define">
+        <div class="project-image">
+            <img src="/project-images/wiktionary-define.png" alt="Wiktionary Define popup showing the definition and etymology of the word stand">
+        </div>
+        <div class="project-body">
+            <h2>Wiktionary Define</h2>
+            <div class="project-meta">Browser extension for Microsoft Edge and Google Chrome &middot; 2026 &middot; Open source (MIT)</div>
+
+            <p>Double-click any word on a web page to see its English definitions and full etymology from Wiktionary in a small popup, without opening a new tab. Words with several unrelated origins show each etymology with its own definitions, tracing back through Middle English, Old English, Latin, Greek, and Proto-Indo-European where Wiktionary has the data.</p>
+
+            <p>It reads pre-extracted Wiktionary data from kaikki.org and falls back to the Wiktionary API, collects no data, and stays clear of Edge's built-in text-selection menu.</p>
+
+            <div class="buttons">
+                <a class="button primary" href="https://github.com/SeamlessIan/wiktionary-define/raw/main/dist/wiktionary-define.zip">Download (.zip)</a>
+                <a class="button" href="https://github.com/SeamlessIan/wiktionary-define">Source on GitHub</a>
+            </div>
+            <p class="note">Store listings for Edge Add-ons and the Chrome Web Store are coming soon.</p>
+
+            <h3>Install</h3>
+            <ol>
+                <li>Download the zip above and unzip it to a folder you will keep.</li>
+                <li>Open <code>edge://extensions</code> in Edge or <code>chrome://extensions</code> in Chrome, and turn on <strong>Developer mode</strong>.</li>
+                <li>Click <strong>Load unpacked</strong> and select the unzipped folder (the one containing <code>manifest.json</code>).</li>
+                <li>Reload any open tabs, then double-click a word.</li>
+            </ol>
+            <p class="note">Step-by-step guides with screenshots: <a href="https://learn.microsoft.com/microsoft-edge/extensions/getting-started/extension-sideloading">Microsoft Edge</a> &middot; <a href="https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked">Google Chrome</a></p>
+        </div>
+    </div>
+</body>
+</html>
