@@ -59,78 +59,69 @@
             text-align: center;
         }
 
-        .clients {
-            margin-top: 4rem;
+        /* Client grid. The list itself comes from auxiliary-brain.com/data/clients.json */
+        .clients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.25rem;
+            margin: 0 0 3rem;
+        }
+
+        .client-item {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+            padding: 1.5rem 1rem 1.25rem;
             display: flex;
             flex-direction: column;
-            gap: 2rem;
-        }
-
-        .client {
-            display: flex;
             align-items: center;
-            gap: 3rem;
-            padding: 2rem;
-            border-radius: 8px;
+            justify-content: space-between;
+            text-align: center;
+            gap: 1rem;
             transition: all 0.2s ease;
-            background: white;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
         }
 
-        .client:hover {
+        .client-item:hover {
             box-shadow: 0 4px 12px rgba(0,0,0,0.08);
             transform: translateY(-2px);
         }
 
-        .client:nth-child(odd) {
-            background: #fafafa;
-        }
-
         .client-logo {
+            height: 60px;
             width: auto;
-            height: 90px;
-            flex-shrink: 0;
-            order: 2;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .client-logo img {
-            height: 100%;
-            width: auto;
+            max-width: 100%;
             object-fit: contain;
         }
 
+        .client-logo--dark {
+            background: #333;
+            padding: 0.5rem;
+            border-radius: 4px;
+        }
+
         .client-name {
-            font-size: 1.25rem;
+            font-size: 0.95rem;
             font-weight: 500;
-            order: 1;
-            flex-grow: 1;
             color: #222;
+            line-height: 1.3;
         }
 
         @media (max-width: 700px) {
-            .client {
-                flex-direction: column;
-                text-align: center;
-                gap: 1.5rem;
-                padding: 1.5rem;
-            }
-            
-            .client-logo {
-                height: 70px;
-                order: 1;
-            }
-
-            .client-name {
-                order: 2;
-            }
-
             .site-nav {
                 flex-direction: column;
                 align-items: center;
                 gap: 1rem;
+            }
+
+            .clients-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.75rem;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .clients-grid {
+                grid-template-columns: 1fr;
             }
         }
     </style>
@@ -143,47 +134,14 @@
     </nav>
 
     <h1>Work</h1>
-    
-    <p>My web development work is done under <a href="https://auxiliary-brain.com" style="color: inherit;">Auxiliary Brain, LLC</a>. </p>
-    <p> Here are some of my clients:</p>
 
-    <div class="clients">
-        <div class="client">
-            <div class="client-name">Capitol Corridor Joint Powers Authority</div>
-            <div class="client-logo">
-                <img src="/client-images/Logo_Capitol_Corridor_03.png" alt="Capitol Corridor Joint Powers Authority logo">
-            </div>
-        </div>
+    <p>My web development work is done under <a href="https://auxiliary-brain.com" style="color: inherit;">Auxiliary Brain, LLC</a>.</p>
+    <p>Here are some of my clients:</p>
 
-        <div class="client">
-            <div class="client-name">Restor Medical Spa</div>
-            <div class="client-logo">
-                <img src="/client-images/restor logo.png" style="max-height: 55px;" alt="Restor Medical Spa logo">
-            </div>
-        </div>
-
-        <div class="client">
-            <div class="client-name">Valdez for Colorado</div>
-            <div class="client-logo">
-                <img src="/client-images/Valdez-Logo_pride.jpeg" alt="Valdez for Colorado logo">
-            </div>
-        </div>
-
-        <div class="client">
-            <div class="client-name">Vail Resorts Retail</div>
-            <div class="client-logo">
-                <img src="/client-images/Vail Resorts Retail logo.jpg" alt="Vail Resorts Retail logo">
-            </div>
-        </div>
+    <div class="clients-grid" data-clients>
+        <noscript><p>Enable JavaScript to see the client list, or visit <a href="https://auxiliary-brain.com/#clients">auxiliary-brain.com</a>.</p></noscript>
     </div>
-
-    <div class="client">
-            <div class="client-name">San Joaquin Regional Rail Commission</div>
-            <div class="client-logo">
-                <img src="/client-images/sjrrc-logo.png" alt="San Joaquin Regional Rail Commission logo">
-            </div>
-        </div>
-    </div>
+    <script src="https://auxiliary-brain.com/js/clients.js"></script>
 
     <p><a href="/contact" style="color: inherit;">Contact me</a> if there is something I can help you with.</p>
 </body>
