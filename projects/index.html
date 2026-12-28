@@ -50,6 +50,38 @@
             color: #222;
         }
 
+        .project.with-gallery {
+            flex-direction: column;
+        }
+
+        .gallery {
+            display: flex;
+            gap: 1.25rem;
+            width: 100%;
+        }
+
+        .gallery figure {
+            margin: 0;
+            min-width: 0;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .gallery figcaption {
+            font-size: 0.85rem;
+            line-height: 1.4;
+            color: #666;
+            margin-top: 0.5rem;
+        }
+
+        .gallery figcaption a {
+            color: inherit;
+        }
+
         .project + .project {
             margin-top: 2rem;
         }
@@ -159,6 +191,14 @@
         }
 
         @media (max-width: 700px) {
+            .gallery {
+                flex-wrap: wrap;
+            }
+
+            .gallery figure:first-child {
+                flex: 1 1 100% !important;
+            }
+
             .project {
                 flex-direction: column;
                 padding: 1.5rem;
@@ -186,9 +226,20 @@
 
     <h1>Projects</h1>
 
-    <div class="project" id="moonshot-1000">
-        <div class="project-image">
-            <img src="/projects/moonshot-1000/fig1.jpg" alt="Moonshot 1000, a wooden firing box with a steel T-handle plunger, key switch and control plate">
+    <div class="project with-gallery" id="moonshot-1000">
+        <div class="gallery">
+            <figure style="flex: 689 1 0">
+                <img src="/project-images/du-pont-blasting-machine-1925.jpg" width="689" height="652" alt="Two men in straw hats operating plunger blasting machines, one with the handle raised and one pushing it down">
+                <figcaption>A Du Pont blasting machine in use, 1925. <a href="https://commons.wikimedia.org/wiki/File:Blasting_Accessories_-_DPLA_-_Operating_a_Du_Pont_Blasting_Machine.jpg">Science History Institute, public domain</a></figcaption>
+            </figure>
+            <figure style="flex: 499 1 0">
+                <img src="/projects/moonshot-1000/fig1.jpg" width="1700" height="2223" alt="Moonshot 1000, a wooden firing box with a steel T-handle plunger, key switch and control plate">
+                <figcaption>The Moonshot 1000, 2026</figcaption>
+            </figure>
+            <figure style="flex: 527 1 0">
+                <img src="/project-images/moonshot-1000-interior.jpg" width="1000" height="1238" alt="Inside the Moonshot 1000: plunger and springs, battery, fuse, limit switch, key switch and terminal strip">
+                <figcaption>Inside the box</figcaption>
+            </figure>
         </div>
         <div class="project-body">
             <h2>Moonshot 1000</h2>
