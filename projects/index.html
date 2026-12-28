@@ -54,6 +54,130 @@
             flex-direction: column;
         }
 
+        .project.with-gallery .project-meta {
+            margin-bottom: 0;
+        }
+
+        /* Project list: a bar at the top on small screens, a sidebar on wide ones */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .projects {
+            position: relative;
+        }
+
+        .project {
+            scroll-margin-top: 5rem;
+        }
+
+        .toc-rail {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            margin: 0 -2rem 1.5rem;
+            background: #fdfdfd;
+            border-bottom: 1px solid #e6e6e6;
+        }
+
+        .toc ul {
+            display: flex;
+            gap: 0.5rem;
+            list-style: none;
+            overflow-x: auto;
+            padding: 0.75rem 2rem;
+        }
+
+        .toc-title {
+            display: none;
+        }
+
+        .toc a {
+            display: block;
+            white-space: nowrap;
+            color: #555;
+            text-decoration: none;
+            font-size: 0.95rem;
+            padding: 0.5rem 0.9rem;
+            border: 1px solid #d5d5d5;
+            border-radius: 6px;
+        }
+
+        .toc a:hover {
+            color: #222;
+            border-color: #333;
+        }
+
+        .toc a[aria-current] {
+            color: #fff;
+            background: #222;
+            border-color: #222;
+        }
+
+        .toc a:focus-visible {
+            outline: 2px solid #0b4fa8;
+            outline-offset: 2px;
+        }
+
+        @media (min-width: 1250px) {
+            .project {
+                scroll-margin-top: 2rem;
+            }
+
+            .toc-rail {
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                right: 100%;
+                width: 190px;
+                margin: 0;
+                padding-right: 1.75rem;
+                background: none;
+                border: 0;
+            }
+
+            .toc {
+                position: sticky;
+                top: 2rem;
+            }
+
+            .toc-title {
+                display: block;
+                font-size: 0.85rem;
+                color: #666;
+                padding-left: 0.9rem;
+                margin-bottom: 0.4rem;
+            }
+
+            .toc ul {
+                display: block;
+                overflow: visible;
+                padding: 0;
+            }
+
+            .toc a, .toc a[aria-current] {
+                white-space: normal;
+                line-height: 1.4;
+                background: none;
+                border: 0;
+                border-left: 2px solid #e0e0e0;
+                border-radius: 0;
+                padding: 0.4rem 0 0.4rem 0.8rem;
+            }
+
+            .toc a[aria-current] {
+                color: #222;
+                font-weight: 500;
+                border-left-color: #222;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+
         .gallery {
             display: flex;
             gap: 1.25rem;
@@ -226,7 +350,19 @@
 
     <h1>Projects</h1>
 
+    <div class="projects">
+    <div class="toc-rail" hidden>
+        <nav class="toc" aria-label="Projects on this page">
+            <div class="toc-title">On this page</div>
+            <ul></ul>
+        </nav>
+    </div>
+
     <div class="project with-gallery" id="moonshot-1000">
+        <div class="project-body">
+            <h2>Moonshot 1000</h2>
+            <div class="project-meta">Plunger-style fireworks firing box &middot; 2026 &middot; Built with my dad</div>
+        </div>
         <div class="gallery">
             <figure style="flex: 689 1 0">
                 <img src="/project-images/du-pont-blasting-machine-1925.jpg" width="689" height="652" alt="Two men in straw hats operating plunger blasting machines, one with the handle raised and one pushing it down">
@@ -242,9 +378,6 @@
             </figure>
         </div>
         <div class="project-body">
-            <h2>Moonshot 1000</h2>
-            <div class="project-meta">Plunger-style fireworks firing box &middot; 2026 &middot; Built with my dad</div>
-
             <p>A working T-handle plunger box that fires the opening shell of a fireworks show. We built it as a Christmas gift for my brother, a licensed fireworks operator. It is designed to fire only when the key is at ARM and the plunger is fully down, and a separate test circuit checks the firing line first.</p>
 
             <p>It has a key switch, an armed lamp, a two-step firing action and a low-current test circuit. These are safety features that National Fire Protection Association (NFPA) 1123, Code for Fireworks Display, calls for in a manual firing unit. It is not a listed or approved firing system.</p>
@@ -286,5 +419,44 @@
             <p class="note">Step-by-step guides with screenshots: <a href="https://learn.microsoft.com/microsoft-edge/extensions/getting-started/extension-sideloading">Microsoft Edge</a> &middot; <a href="https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked">Google Chrome</a></p>
         </div>
     </div>
+    </div>
+
+    <script>
+        // Builds the project list from the page: every .project with an id and an h2 is included.
+        (function () {
+            var rail = document.querySelector('.toc-rail'), list = rail.querySelector('ul');
+            var items = [];
+            document.querySelectorAll('.project[id]').forEach(function (project) {
+                var heading = project.querySelector('h2');
+                if (!heading) return;
+                var link = document.createElement('a');
+                link.href = '#' + project.id;
+                link.textContent = heading.textContent;
+                var li = document.createElement('li');
+                li.appendChild(link);
+                list.appendChild(li);
+                items.push({ project: project, link: link });
+            });
+            if (items.length < 2) return;
+            rail.hidden = false;
+
+            var current = null;
+            function update() {
+                var next = items[0];
+                items.forEach(function (item) {
+                    if (item.project.getBoundingClientRect().top < window.innerHeight * 0.4) next = item;
+                });
+                if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) next = items[items.length - 1];
+                if (next === current) return;
+                if (current) current.link.removeAttribute('aria-current');
+                next.link.setAttribute('aria-current', 'true');
+                current = next;
+                if (list.scrollWidth > list.clientWidth) list.scrollLeft = next.link.parentNode.offsetLeft - 32;
+            }
+            window.addEventListener('scroll', update, { passive: true });
+            window.addEventListener('resize', update);
+            update();
+        })();
+    </script>
 </body>
 </html>
