@@ -15,4 +15,4 @@ Page: https://ianmelchior.com/projects/moonshot-1000/
 
 Style: aviation maintenance manual voice, ASD-STE100 Simplified Technical English, no em dashes, no emojis, acronyms defined on first use.
 
-The page is listed in `projects/index.html`. If the test status changes, update the note there and the status note at the top of the manual page.
+The page is listed in `projects/index.html`.
